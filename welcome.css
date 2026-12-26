@@ -1,0 +1,49 @@
+/* Festival opening scene and pointer celebrations. */
+.festival-welcome[hidden]{display:none!important}
+body.welcome-open{overflow:hidden}
+.festival-welcome{position:fixed;inset:0;z-index:90;display:grid;align-items:center;overflow:auto;isolation:isolate;padding:clamp(16px,4vw,55px);background:radial-gradient(ellipse at 48% 42%,color-mix(in srgb,var(--festival-secondary) 33%,#172820) 0%,#16241d 56%,#101912 100%);color:#fff8e8}
+.festival-welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 30%,rgb(var(--warm-rgb)/.17),transparent 55%),repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 6px)}
+.welcome-frame{min-height:min(84svh,760px);width:min(1250px,100%);margin:auto;display:flex;flex-direction:column;justify-content:space-between;border:1px solid color-mix(in srgb,var(--festival-accent) 55%,transparent);border-radius:20px;background:#15241a30;position:relative;z-index:1;padding:34px 5.6%;box-shadow:0 32px 100px #0a130a65}
+.welcome-top{display:flex;align-items:center;gap:14px;letter-spacing:.14em;font-size:12px;font-weight:700;color:#e2d7bf}
+.welcome-top .monogram{color:var(--festival-accent);border-color:var(--festival-accent);background:#14201780}
+.welcome-center{text-align:center;max-width:1000px;margin:clamp(38px,8vh,88px) auto}
+.welcome-greeting{color:var(--festival-accent);font:700 clamp(14px,2vw,19px)/1.5 Manrope,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.welcome-center h1{font-family:"Space Grotesk",sans-serif;letter-spacing:-.075em;font-size:clamp(45px,8vw,120px);font-weight:500;line-height:1.03;margin:22px auto;text-wrap:balance}
+.welcome-center p{max-width:700px;color:#e1dac9;margin:12px auto;font-size:clamp(16px,2.15vw,23px)}
+.welcome-center .welcome-byline{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#cec8b7;margin:22px 0 27px}
+.welcome-enter{font:800 16px/1 Manrope,sans-serif;display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:54px;padding:18px 28px;border-radius:40px;color:#22251c;background:var(--festival-accent);box-shadow:0 10px 40px rgb(var(--warm-rgb)/.2);transition:transform .2s}
+.welcome-enter:hover{transform:translateY(-3px)}
+.welcome-enter span{font-size:20px}
+.welcome-center .welcome-play{font-size:12px;color:#c3c4b3;margin-top:17px}
+.welcome-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#d1cfba;font-size:12px;flex-wrap:wrap}
+.welcome-bottom label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.welcome-bottom select{background:#1c2b20;color:#eee0c7;border:1px solid #c5b69175;border-radius:8px;padding:10px;font:inherit;max-width:100%;min-height:40px}
+#welcome-decoration{z-index:0;pointer-events:none}
+.welcome-open .dock{visibility:hidden}
+#festival-effects{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:110}
+#replay-welcome{border:1px solid var(--line);border-radius:20px;padding:7px 12px;background:var(--bg);color:var(--ink);font-size:12px;white-space:nowrap;min-height:38px}
+#george-throw-arm{opacity:0;transform-box:view-box;transform-origin:490px 380px;pointer-events:none;transform:rotate(-45deg)}
+.george-desk.throwing #george-throw-arm{animation:throw-gesture .65s cubic-bezier(.2,.65,.26,1)}
+.george-desk.throwing #hands>path:nth-child(2){opacity:0}
+@keyframes throw-gesture{0%{opacity:0;transform:rotate(-40deg)}15%{opacity:1;transform:rotate(-48deg)}40%{opacity:1;transform:rotate(var(--throw-angle,18deg))}65%{opacity:1;transform:rotate(var(--throw-angle,18deg))}100%{opacity:0;transform:rotate(-40deg)}}
+.painted-eye-region{opacity:0;transition:opacity .12s}
+.gaze-active .painted-eye-region{opacity:1}
+.tracking-iris{transform:translate(var(--painted-eye-x,0px),var(--painted-eye-y,0px));transition:transform .09s cubic-bezier(.2,.7,.3,1)}
+.project .project-visual{margin:0 0 22px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--bg)}
+.project-visual img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.project-visual.actual img{object-fit:contain;background:#f7f4ec}
+.project-visual figcaption{font-size:11px;letter-spacing:.07em;color:var(--muted);padding:7px 10px;background:var(--surface);min-height:30px}
+@media(max-width:650px){.festival-welcome{padding:15px;align-items:start}.welcome-frame{min-height:calc(100svh - 30px);padding:24px 6%;border-radius:15px}.welcome-center{margin:42px auto}.welcome-top{font-size:10px;gap:8px}.welcome-top .monogram{width:35px;height:35px;font-size:18px}.welcome-center h1{font-size:clamp(42px,12vw,65px);margin:18px 0}.welcome-center .welcome-byline{font-size:12px;line-height:1.6;margin:19px auto}.welcome-bottom{gap:7px}.welcome-bottom label{max-width:100%;font-size:11px}.season-panel{flex-wrap:wrap}.project-visual img{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.festival-welcome *{animation:none!important}.tracking-iris,.painted-eye-region,.welcome-enter{transition:none}#festival-effects{display:none}.george-desk.throwing #hands>path:nth-child(2){opacity:1}}
+/* Four independently composed project visual panels, one self-contained local sheet. */
+.project-visual .project-tile{width:100%;aspect-ratio:3/2;background-image:url('images/project-cover-sheet.webp');background-size:200% 200%;background-repeat:no-repeat;display:block}
+.project-tile.dashboard{background-position:0 0}.project-tile.satellite{background-position:0 100%}.project-tile.mirror{background-position:100% 100%}
+.project-visual.actual img{aspect-ratio:3/2}
+
+.project-tile.seo{background-position:100% 0}.project-visual figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;color:var(--accent)}
+/* Supplemental public project covers and an explicit education timeline. */
+.project-visual .project-tile.quant,.project-visual .project-tile.iris,.project-visual .project-tile.genai{background-image:url('images/project-cover-sheet-2.webp')}
+.project-tile.quant{background-position:0 0}.project-tile.iris{background-position:0 100%}.project-tile.genai{background-position:100% 100%}
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:15px}.project-actions .card-link,.project-actions .project-more{margin-top:0}.project-actions .card-link{font-size:13px;white-space:nowrap}
+.education-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}.education-card{position:relative;padding:27px 25px 24px;border:1px solid var(--line);background:var(--surface);border-radius:18px;overflow:hidden}.education-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),transparent 78%)}.education-meta{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:19px}.education-card h3{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 10px}.education-card p{margin:0 0 22px;min-height:53px}.education-jump{margin:-17px 0 24px}.education-section{padding-top:90px}
+@media(max-width:650px){.education-grid{grid-template-columns:1fr}.education-card{padding:23px 20px}.education-card p{min-height:0}.project-actions{gap:9px 12px}.education-section{padding-top:75px}}

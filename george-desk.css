@@ -1,0 +1,44 @@
+/* An art-directed, responsive SVG illustration. It is a real vector rig, not a flat image. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2%;align-items:center;align-content:center;padding:140px 6.5% 100px;min-height:100svh;background:radial-gradient(ellipse at 77% 50%,#454834 0%,#252c23 44%,#1b211c 80%);color:#fbf6e9}
+.hero::after{background:none;opacity:0}
+.hero-lens{background:radial-gradient(ellipse at 75% 50%,#efce8740,transparent 68%);mix-blend-mode:screen}
+.hero-content{position:relative;grid-column:1;grid-row:1;max-width:620px;text-align:left;justify-self:start;z-index:2}
+.hero h1{font-size:clamp(43px,5.3vw,86px);line-height:1.06;text-shadow:none}
+.hero p{margin-left:0;text-shadow:none;max-width:520px;color:#e0dacb}
+.hero-content h1,.hero-meta{text-shadow:none}
+.hero-actions{justify-content:flex-start}
+.hero .wordwall{display:none}
+.george-desk{position:relative;grid-column:2;grid-row:1;z-index:1;min-width:0;max-width:760px;width:100%;justify-self:center;align-self:center}
+.desk-frame{margin:0;position:relative;isolation:isolate;border:1px solid #8c8a6c55;border-radius:22px;background:#202a2370;box-shadow:0 20px 66px #0a100b55;overflow:hidden;padding:14px 12px 15px}
+.desk-title{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 9px 0;font:600 11px/1.4 "Space Grotesk",sans-serif;letter-spacing:.14em;color:#c7c9b3}
+.desk-title i{display:inline-block;width:7px;height:7px;background:var(--festival-accent);border-radius:50%;margin-right:6px;box-shadow:0 0 9px var(--festival-accent)}
+.desk-art{width:100%;display:block;height:auto;overflow:visible;aspect-ratio:700/610;touch-action:pan-y}
+.desk-frame figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 10px}
+.desk-speech{font-size:13px;color:#e8ddc5;min-height:22px;line-height:1.5;flex:1 1 160px}
+.desk-actions{display:flex;gap:5px;flex-wrap:wrap}
+.desk-actions button{font:600 12px/1.3 Manrope,sans-serif;padding:8px 12px;border-radius:24px;border:1px solid #a5a48b66;background:#242d25;color:#f0eadc;min-height:36px}
+.desk-actions button[aria-pressed=true],.desk-actions button:hover{color:#25251c;background:var(--festival-accent);border-color:var(--festival-accent)}
+#george-head{transform-box:fill-box;transform-origin:center 78%;transform:translate(var(--head-x,0px),var(--head-y,0px)) rotate(var(--head-tilt,0deg)) scaleX(var(--head-scale,1));transition:transform .16s ease-out}
+#george-features{transform:translate(var(--face-x,0px),var(--face-y,0px));transition:transform .12s ease-out}
+.george-pupil{transform:translate(var(--eye-x,0px),var(--eye-y,0px));transition:transform .11s ease-out}
+#george-eye-blink{transform-box:fill-box;transform-origin:center;animation:george-blink 6.4s infinite}
+#hands{transform-origin:center;animation:typing 1.6s ease-in-out infinite}
+.george-desk[data-desk-mode=hello] #hands{animation-play-state:paused}
+.george-desk[data-desk-mode=hello] #george-head{filter:drop-shadow(0 0 7px #f4d7a654)}
+.coffee-steam{animation:steam 2.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes george-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes typing{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes steam{0%,100%{opacity:.24;transform:translateY(3px)}50%{opacity:.65;transform:translateY(-4px)}}
+.hero .guide{right:6.5%;bottom:17px;z-index:5;display:flex;align-items:center;gap:3px;max-width:190px}
+.hero .guide .companion{transform:scale(.43);transform-origin:right center;height:80px;width:75px;margin:0}
+.hero .guide .companion::before{display:none}
+.hero .guide .bot-message{margin:0;font-size:10px;white-space:nowrap}
+.hero .guide-panel{bottom:75px}
+html[data-theme=light] .hero{background:radial-gradient(ellipse at 75% 50%,#59664c,#323e30 52%,#26362c)}
+@media(max-width:900px){.hero{padding:138px 5% 99px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero h1{font-size:clamp(41px,5.9vw,62px)}.desk-frame{padding:8px 4px 11px}.desk-frame figcaption{padding:0 11px}.desk-actions button{font-size:12px}.hero .guide{right:5%}}
+@media(max-width:650px){.hero{grid-template-columns:1fr;grid-template-rows:auto auto;gap:19px;min-height:100svh;padding:155px 6% 105px;align-content:start}.hero-content{grid-row:1;grid-column:1;width:100%;max-width:none}.hero h1{font-size:clamp(39px,10.5vw,57px);margin:8px 0 12px}.hero p{font-size:15px;max-width:100%;margin-bottom:17px}.hero-meta{font-size:11px}.hero-actions .action{font-size:13px;padding:10px 15px}.george-desk{grid-column:1;grid-row:2;max-width:460px}.desk-frame{border-radius:15px}.desk-title{font-size:10px}.desk-frame figcaption{gap:6px}.desk-speech{font-size:12px}.desk-actions button{font-size:12px;min-height:40px}.interact-hint{top:102px;right:5%;font-size:10px;max-width:49%;padding:6px 8px}.season-label{top:102px;left:6%;max-width:43%;font-size:10px;padding:7px 8px}.hero .guide{bottom:18px;right:6%;height:65px}.hero .guide .companion{transform:scale(.43);scale:1;height:75px;width:70px}.hero .guide .bot-message{margin:0}.hero .guide-panel{bottom:85px}}
+@media(prefers-reduced-motion:reduce){#george-head,#george-features,.george-pupil{transition:none}#george-eye-blink,#hands,.coffee-steam{animation:none}}
+
+/* Portrait-based painted face; move the actual illustrated eye texture under its eyelid-shaped clipping path. */
+.painted-eye{transform:translate(var(--painted-eye-x,0px),var(--painted-eye-y,0px));transition:transform .12s ease-out}
+@media(prefers-reduced-motion:reduce){.painted-eye{transition:none}}
